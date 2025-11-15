@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>屬靈果樹人格小測驗</title>
+  <style>
+    body {
+      font-family: "Helvetica Neue", sans-serif;
+      background: linear-gradient(to bottom, #fdf8f2, #f0ece6);
+      color: #333;
+      margin: 0;
+      padding: 2rem;
+    }
+    h1 {
+      text-align: center;
+      color: #2e3d2f;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+    form {
+      max-width: 600px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      animation: slideIn 1s ease-out;
+    }
+    label {
+      display: block;
+      margin-bottom: 1rem;
+    }
+    input[type="checkbox"] {
+      margin-right: 0.5rem;
+    }
+    button {
+      display: block;
+      margin: 2rem auto;
+      padding: 0.75rem 2rem;
+      background: #4e7c4a;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #3e633c;
+    }
+    #result {
+      max-width: 600px;
+      margin: 2rem auto;
+      background: #e6f9ea;
+      padding: 2rem;
+      border-radius: 10px;
+      display: none;
+      animation: popIn 0.8s ease forwards;
+    }
+    .tree-type {
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      font-weight: bold;
+      color: #26532b;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>屬靈果樹人格小測驗</h1>
+  <form id="quizForm">
+    <label><input type="checkbox" name="q" value="olive"> 我有果子，但我不想被看見</label>
+    <label><input type="checkbox" name="q" value="olive"> 神呼召我結果子，不是領導別人</label>
+    <label><input type="checkbox" name="q" value="thorn"> 如果我不做，事情就無法搞定</label>
+    <label><input type="checkbox" name="q" value="thorn"> 我覺得我適合在台上管理</label>
+    <label><input type="checkbox" name="q" value="fig"> 等我這段忙完，再來投入服事</label>
+    <label><input type="checkbox" name="q" value="thorn"> 服事久了，有些人真的不值得信任</label>
+    <label><input type="checkbox" name="q" value="thorn"> 我說的是為你好，不聽是你的問題</label>
+    <button type="submit">看我的結果</button>
+  </form>
+  <div id="result">
+    <h2>你是這種樹：</h2>
+    <div id="treeType" class="tree-type"></div>
+    <p id="description"></p>
+  </div>
+
+  <script>
+    const descriptions = {
+      olive: {
+        name: "橄欖樹型",
+        text: "你有內在恩賜與結果子的能力，但傾向低調與逃避公共承擔。你需要思考：你是在謙卑，還是在逃避呼召？"
+      },
+      fig: {
+        name: "無花果樹型",
+        text: "你正忙於自己的生命進程，常常用『時候未到』來暫緩服事。你需要反思：成長是否變成了拖延的藉口？"
+      },
+      thorn: {
+        name: "荊棘型",
+        text: "你習慣掌控場面，能快速承擔責任，但可能過度操控。請省察：你的領導是遮蔭，還是火燒？"
+      }
+    };
+
+    document.getElementById('quizForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const counts = { olive: 0, fig: 0, thorn: 0 };
+      const checked = document.querySelectorAll('input[name="q"]:checked');
+      checked.forEach(box => counts[box.value]++);
+      const max = Math.max(counts.olive, counts.fig, counts.thorn);
+      let resultType = Object.keys(counts).find(key => counts[key] === max);
+      const tree = descriptions[resultType];
+
+      document.getElementById('treeType').textContent = tree.name;
+      document.getElementById('description').textContent = tree.text;
+      document.getElementById('result').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
